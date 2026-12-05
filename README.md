@@ -1,38 +1,47 @@
 # TP Jenkins Multibranch Pipeline
 
-Depot de l'exercice **Multibranch Pipeline** de Najim Badr Eddine.
+Dépôt de l’exercice **Multibranch Pipeline** de Najim Badr Eddine.
 
 ## Contenu
 
-- `Jenkinsfile` : pipeline declaratif adapte au nom de branche.
+- `Jenkinsfile` : pipeline déclaratif adapté au nom de branche.
 - `maven/` : application Java Maven avec tests JUnit 5.
-- `RAPPORT.md` : objectif, regles par branche et configuration Jenkins.
-- `captures/` : captures a ajouter apres une execution reelle.
+- `RAPPORT.md` : objectif, règles par branche et configuration Jenkins.
+- `docs/screenshots/` : captures réelles des builds Jenkins.
 
-## Regles par branche
+## Règles par branche
 
-| Etape | `main` | `develop` | `feature/*` |
+| Étape | `main` | `develop` | `feature/*` |
 |---|---:|---:|---:|
 | Compilation | Oui | Oui | Oui |
 | Tests JUnit | Oui | Oui | Oui |
 | Archive du JAR | Oui | Oui | Non |
-| Execution du JAR | Oui | Non | Non |
+| Exécution du JAR | Oui | Non | Non |
 
-## Configuration
+## Jenkins et ngrok
 
-Creer un job **Multibranch Pipeline** dans Jenkins, connecter le depot Git, activer la decouverte des branches et lancer un scan. Conserver le meme `Jenkinsfile` sur `main`, `develop` et `feature/add-multiplication` pour montrer les conditions propres a chaque branche.
+Le job **Multibranch Pipeline** découvre les branches et utilise le `Jenkinsfile` de chacune. Un webhook GitHub sur les pushes pointe vers `/github-webhook/` à travers le tunnel ngrok. Le jeton ngrok reste dans la configuration locale, jamais dans Git. Pour refaire la configuration, utilisez `ngrok config add-authtoken <VOTRE_TOKEN_NGROK>`, puis `ngrok http 8080`.
 
-## Verification locale
+## Captures de l’exécution Jenkins
 
-```bash
-cd maven
-mvn -B clean verify
-java -jar target/calculator.jar
-```
+Les builds Jenkins de `main`, `develop` et `feature/add-multiplication` sont réussis. Le build `main` a cinq tests réussis.
 
+### Branches découvertes
 
-## Webhook GitHub avec ngrok
+![Builds des trois branches dans Jenkins](docs/screenshots/branches.jpg)
 
-Jenkins doit repondre sur le port 8080. Installer ngrok, enregistrer votre propre jeton localement avec `ngrok config add-authtoken <VOTRE_TOKEN_NGROK>`, puis lancer `ngrok http 8080`. Ne copiez aucun jeton dans Git.
+### Étapes du build `main`
 
-Dans GitHub, ouvrir **Settings > Webhooks > Add webhook** et definir Payload URL sur `https://<URL_NGROK>/github-webhook/`, Content type sur `application/json`, et l'evenement **Just the push event**. Garder SSL verification active. Installer dans Jenkins les plugins **GitHub** et **GitHub Branch Source**, puis creer un job **Multibranch Pipeline** avec une source GitHub pointant vers ce depot et `Jenkinsfile` comme script. Apres le premier scan, verifier une livraison push recente dans GitHub et l'evenement de scan dans Jenkins.
+![Checkout et informations de branche](docs/screenshots/main-stages.jpg)
+
+![Build, tests, package et fin du pipeline](docs/screenshots/main-stages-completion.jpg)
+
+### Tests JUnit
+
+![Les cinq tests de main passent](docs/screenshots/main-tests.jpg)
+
+### Builds des autres branches
+
+![Étapes de la branche develop](docs/screenshots/develop-stages.jpg)
+
+![Étapes de la branche feature](docs/screenshots/feature-stages.jpg)
