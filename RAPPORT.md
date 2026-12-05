@@ -23,3 +23,7 @@ Creer un job **Multibranch Pipeline**, ajouter le depot Git comme source de bran
 ## Verification locale
 
 Depuis `maven/`, executer `mvn -B clean verify`, puis `java -jar target/calculator.jar`. Jenkins utilise le nom de branche fourni par l'environnement Multibranch pour appliquer les conditions `when`.
+
+## Exposition du webhook
+
+Suivre la methode ngrok du guide : enregistrer son propre jeton avec `ngrok config add-authtoken <VOTRE_TOKEN_NGROK>`, puis lancer `ngrok http 8080`. Dans **GitHub > Settings > Webhooks**, configurer `https://<URL_NGROK>/github-webhook/` avec `application/json`, evenement push et verification SSL active. Dans Jenkins, utiliser **GitHub Branch Source** pour la decouverte des branches et le plugin **GitHub** pour la reception du webhook. Ne jamais ajouter un jeton ou une URL temporaire au depot.

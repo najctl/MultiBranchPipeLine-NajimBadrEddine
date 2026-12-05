@@ -30,3 +30,9 @@ mvn -B clean verify
 java -jar target/calculator.jar
 ```
 
+
+## Webhook GitHub avec ngrok
+
+Jenkins doit repondre sur le port 8080. Installer ngrok, enregistrer votre propre jeton localement avec `ngrok config add-authtoken <VOTRE_TOKEN_NGROK>`, puis lancer `ngrok http 8080`. Ne copiez aucun jeton dans Git.
+
+Dans GitHub, ouvrir **Settings > Webhooks > Add webhook** et definir Payload URL sur `https://<URL_NGROK>/github-webhook/`, Content type sur `application/json`, et l'evenement **Just the push event**. Garder SSL verification active. Installer dans Jenkins les plugins **GitHub** et **GitHub Branch Source**, puis creer un job **Multibranch Pipeline** avec une source GitHub pointant vers ce depot et `Jenkinsfile` comme script. Apres le premier scan, verifier une livraison push recente dans GitHub et l'evenement de scan dans Jenkins.
