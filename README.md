@@ -1,47 +1,23 @@
 # TP Jenkins Multibranch Pipeline
 
-Dépôt de l’exercice **Multibranch Pipeline** de Najim Badr Eddine.
+Dépôt du TP Multibranch Pipeline de Najim Badr Eddine.
 
-## Contenu
+Le Jenkinsfile adapte les étapes à main, develop et feature/*. Le projet Java Maven contient cinq tests JUnit 5. Le rapport court est dans RAPPORT.md.
 
-- `Jenkinsfile` : pipeline déclaratif adapté au nom de branche.
-- `maven/` : application Java Maven avec tests JUnit 5.
-- `RAPPORT.md` : objectif, règles par branche et configuration Jenkins.
-- `docs/screenshots/` : captures réelles des builds Jenkins.
+## Branches détectées
 
-## Règles par branche
+![Jenkins découvre les trois branches](docs/screenshots/branches-desktop.png)
 
-| Étape | `main` | `develop` | `feature/*` |
-|---|---:|---:|---:|
-| Compilation | Oui | Oui | Oui |
-| Tests JUnit | Oui | Oui | Oui |
-| Archive du JAR | Oui | Oui | Non |
-| Exécution du JAR | Oui | Non | Non |
+## Builds par branche
 
-## Jenkins et ngrok
+![Étapes du build main](docs/screenshots/main-stages-desktop.png)
 
-Le job **Multibranch Pipeline** découvre les branches et utilise le `Jenkinsfile` de chacune. Un webhook GitHub sur les pushes pointe vers `/github-webhook/` à travers le tunnel ngrok. Le jeton ngrok reste dans la configuration locale, jamais dans Git. Pour refaire la configuration, utilisez `ngrok config add-authtoken <VOTRE_TOKEN_NGROK>`, puis `ngrok http 8080`.
+![Étapes du build develop](docs/screenshots/develop-stages-desktop.png)
 
-## Captures de l’exécution Jenkins
+![Étapes du build feature add-multiplication](docs/screenshots/feature-stages-desktop.png)
 
-Les builds Jenkins de `main`, `develop` et `feature/add-multiplication` sont réussis. Le build `main` a cinq tests réussis.
+## Résultat des tests
 
-### Branches découvertes
+![Rapport de tests Jenkins de main](docs/screenshots/main-tests.jpg)
 
-![Builds des trois branches dans Jenkins](docs/screenshots/branches.jpg)
-
-### Étapes du build `main`
-
-![Checkout et informations de branche](docs/screenshots/main-stages.jpg)
-
-![Build, tests, package et fin du pipeline](docs/screenshots/main-stages-completion.jpg)
-
-### Tests JUnit
-
-![Les cinq tests de main passent](docs/screenshots/main-tests.jpg)
-
-### Builds des autres branches
-
-![Étapes de la branche develop](docs/screenshots/develop-stages.jpg)
-
-![Étapes de la branche feature](docs/screenshots/feature-stages.jpg)
+Le webhook GitHub passe par ngrok. Le jeton reste dans la configuration locale et n'est pas stocké dans le dépôt.
